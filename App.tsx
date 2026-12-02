@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   View,
@@ -9,8 +8,6 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-
-// 1. Types
 type Categorie = 'Cours' | 'Transport' | 'Vie';
 
 type Depense = {
@@ -20,10 +17,7 @@ type Depense = {
   categorie: Categorie;
   validee: boolean;
 };
-
-// 2. Budget initial
 const BUDGET = 200;
-
 const depensesInitiales: Depense[] = [
   {
     id: 1,
@@ -56,7 +50,6 @@ const depensesInitiales: Depense[] = [
 ];
 
 export default function App() {
-  // 3. States
   const [depenses, setDepenses] =
     useState<Depense[]>(depensesInitiales);
 
@@ -74,8 +67,6 @@ export default function App() {
     useState<number | null>(null);
 
   const [prochainId, setProchainId] = useState(5);
-
-  // 4. Statistiques
   const total = depenses.reduce(
     (somme, item) => somme + item.montant,
     0
@@ -90,8 +81,6 @@ export default function App() {
     .reduce((somme, item) => somme + item.montant, 0);
 
   const restant = BUDGET - total;
-
-  // 5. Ajouter ou modifier une dépense
   const enregistrerDepense = () => {
     const nom = libelle.trim();
     const montantNormalise = montant.trim().replace(',', '.');
@@ -144,8 +133,6 @@ export default function App() {
     setCategorie('Cours');
     setErreur('');
   };
-
-  // 6. Modifier une dépense
   const modifierDepense = (item: Depense) => {
     setLibelle(item.libelle);
     setMontant(String(item.montant));
@@ -153,8 +140,6 @@ export default function App() {
     setIdModification(item.id);
     setErreur('');
   };
-
-  // 7. Annuler la modification
   const annulerModification = () => {
     setLibelle('');
     setMontant('');
@@ -162,8 +147,6 @@ export default function App() {
     setIdModification(null);
     setErreur('');
   };
-
-  // 8. Changer le statut
   const changerStatut = (id: number) => {
     setDepenses(depenses.map(item =>
       item.id === id
@@ -171,8 +154,6 @@ export default function App() {
         : item
     ));
   };
-
-  // 9. Supprimer une dépense
   const supprimerDepense = (id: number) => {
     setDepenses(depenses.filter(item => item.id !== id));
 
@@ -180,8 +161,6 @@ export default function App() {
       annulerModification();
     }
   };
-
-  // 10. Filtrage de la liste
   const depensesFiltrees = depenses.filter(item => {
     if (filtre === 'En attente') {
       return !item.validee;
@@ -200,29 +179,23 @@ export default function App() {
       <Text style={styles.sousTitre}>
         Gestion des dépenses étudiantes
       </Text>
-
-      {/* Statistiques */}
       <View style={styles.statistiques}>
         <View style={styles.carteStat}>
           <Text style={styles.statLabel}>Budget</Text>
           <Text style={styles.statValeur}>{BUDGET} MAD</Text>
         </View>
-
         <View style={styles.carteStat}>
           <Text style={styles.statLabel}>Dépenses</Text>
           <Text style={styles.statValeur}>{total} MAD</Text>
         </View>
-
         <View style={styles.carteStat}>
           <Text style={styles.statLabel}>Validées</Text>
           <Text style={styles.statValeur}>{totalValide} MAD</Text>
         </View>
-
         <View style={styles.carteStat}>
           <Text style={styles.statLabel}>En attente</Text>
           <Text style={styles.statValeur}>{totalAttente} MAD</Text>
         </View>
-
         <View style={styles.carteStat}>
           <Text style={styles.statLabel}>Restant</Text>
           <Text
@@ -248,8 +221,6 @@ export default function App() {
           Attention : budget dépassé de {Math.abs(restant)} MAD !
         </Text>
       )}
-
-      {/* Formulaire */}
       <View style={styles.formulaire}>
         <Text style={styles.titreSection}>
           {idModification !== null
@@ -321,8 +292,6 @@ export default function App() {
           </Pressable>
         )}
       </View>
-
-      {/* Liste et filtres */}
       <Text style={styles.titreListe}>Liste des dépenses</Text>
 
       <View style={styles.filtres}>
@@ -359,9 +328,7 @@ export default function App() {
             En attente
           </Text>
         </Pressable>
-      </View>
-
-      {/* Affichage des dépenses */}
+      </View
       {depensesFiltrees.length === 0 ? (
         <Text style={styles.messageVide}>
           Aucune dépense à afficher.
@@ -382,8 +349,6 @@ export default function App() {
             <Text style={styles.info}>
               Statut : {item.validee ? 'Validée' : 'En attente'}
             </Text>
-
-            {/* Bouton Valider */}
             <Pressable
               onPress={() => changerStatut(item.id)}
               style={styles.boutonValider}
@@ -394,8 +359,6 @@ export default function App() {
                   : 'Valider'}
               </Text>
             </Pressable>
-
-            {/* Bouton Modifier */}
             <Pressable
               onPress={() => modifierDepense(item)}
               style={styles.boutonModifier}
@@ -404,8 +367,6 @@ export default function App() {
                 Modifier
               </Text>
             </Pressable>
-
-            {/* Bouton Supprimer */}
             <Pressable
               onPress={() =>
                 Alert.alert(
@@ -433,8 +394,6 @@ export default function App() {
     </ScrollView>
   );
 }
-
-// 11. Styles
 const styles = StyleSheet.create({
   container: {
     flex: 1,
